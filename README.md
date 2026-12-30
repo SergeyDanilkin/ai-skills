@@ -1,6 +1,12 @@
-# Скилы
+# ai-skills
 
-Инструкции для ИИ-агентов, разделённые по стеку. К проекту подключаются общие скилы и один набор: Битрикс или Laravel.
+Скилы — инструкции для ИИ-агентов, Claude Code и OpenCode, — разделённые по стеку. К проекту подключаются общие скилы и один набор: Битрикс или Laravel.
+
+Настройки редактора Zed лежат отдельно, в [zed-ide](https://github.com/SergeyDanilkin/zed-ide).
+
+```bash
+git clone git@github.com:SergeyDanilkin/ai-skills.git ~/tools/ai-skills
+```
 
 | Набор | Скил | Когда нужен |
 | --- | --- | --- |
@@ -33,9 +39,9 @@
 ## Подключение
 
 ```bash
-~/projects/zed-ide/skills/link.sh bitrix ~/projects/сайт.local
-~/projects/zed-ide/skills/link.sh laravel ~/projects/магазин.local
-~/projects/zed-ide/skills/link.sh off ~/projects/сайт.local      # отключить
+~/tools/ai-skills/link.sh bitrix ~/projects/сайт.local
+~/tools/ai-skills/link.sh laravel ~/projects/магазин.local
+~/tools/ai-skills/link.sh off ~/projects/сайт.local      # отключить
 ```
 
 Скрипт создаёт симлинки в `.claude/skills` (Claude Code) и `.agents/skills` (OpenCode) внутри проекта. Скилы самого проекта он не трогает, а при совпадении имён оставляет их. Симлинки скрыты от git через `.git/info/exclude`.
@@ -54,7 +60,7 @@
 - Смотрятся только добавленные строки, старый код не мешает.
 - Нужную строку можно пометить комментарием `hook:ignore`.
 - Обойти проверку: `git commit --no-verify`, `git push --no-verify`.
-- Проверить всю ветку: `skills/common/gitlab-flow/hooks/pre-commit origin/main`.
+- Проверить всю ветку: `common/gitlab-flow/hooks/pre-commit origin/main`.
 
 ## Стандарт веток и MR
 
@@ -74,7 +80,7 @@
 
 ```bash
 mkdir -p .gitlab/merge_request_templates
-cp ~/projects/zed-ide/skills/common/gitlab-flow/merge_request.md .gitlab/merge_request_templates/Default.md
+cp ~/tools/ai-skills/common/gitlab-flow/merge_request.md .gitlab/merge_request_templates/Default.md
 ```
 
 ## Отчёт в Worksection
@@ -103,7 +109,7 @@ cp ~/projects/zed-ide/skills/common/gitlab-flow/merge_request.md .gitlab/merge_r
 Файлы в `src/Domains` пишутся по PSR-12. Pint по умолчанию форматирует в стиле Laravel, поэтому в проект нужно скопировать [pint.json](templates/pint.json):
 
 ```bash
-cp ~/projects/zed-ide/skills/templates/pint.json ~/projects/магазин.local/
+cp ~/tools/ai-skills/templates/pint.json ~/projects/магазин.local/
 ```
 
 Pint не умеет задавать разный стиль для папок, поэтому настройка действует на весь проект. Существующий код лучше переформатировать один раз отдельным коммитом в ветке `chore/psr-12`.
