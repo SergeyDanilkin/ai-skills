@@ -61,6 +61,7 @@ git clone git@github.com:SergeyDanilkin/ai-skills.git ~/Tools/ai-skills
 - Нужную строку можно пометить комментарием `hook:ignore`.
 - Обойти проверку: `git commit --no-verify`, `git push --no-verify`.
 - Проверить всю ветку: `common/gitlab-flow/hooks/pre-commit origin/main`.
+- После правки хуков запустите тесты: `evals/hooks.sh`. Они работают во временном репозитории и проекты не трогают.
 
 ## Стандарт веток и MR
 
