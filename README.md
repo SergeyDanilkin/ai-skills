@@ -10,10 +10,12 @@ git clone git@github.com:SergeyDanilkin/ai-skills.git ~/Tools/ai-skills
 
 | Набор | Скил | Когда нужен |
 | --- | --- | --- |
+| `common` | [project-init](common/project-init/SKILL.md) | Заполнить `AGENTS.md` нового проекта по коду |
 | `common` | [task-flow](common/task-flow/SKILL.md) | Разобрать задачу, проверить перед сдачей, написать отчёт |
 | `common` | [gitlab-flow](common/gitlab-flow/SKILL.md) | Ветки, коммиты, merge request, правки с боевого сервера |
 | `common` | [ws-start](common/ws-start/SKILL.md) | Начать задачу Worksection: разобрать, задать вопросы, создать ветку |
 | `common` | [mr](common/mr/SKILL.md) | Проверить ветку, отправить и создать MR с описанием |
+| `common` | [mr-fix](common/mr-fix/SKILL.md) | Исправить замечания ревьюера в MR и ответить на них |
 | `common` | [ws-report](common/ws-report/SKILL.md) | Написать в задачу Worksection, что сделано, со ссылкой на MR |
 | `common` | [php-review](common/php-review/SKILL.md) | Проверить код перед слиянием |
 | `common` | [change-review](common/change-review/SKILL.md) | Понять, что изменилось в проекте и чем это грозит |
@@ -32,9 +34,10 @@ git clone git@github.com:SergeyDanilkin/ai-skills.git ~/Tools/ai-skills
 /ws-start 5680711     разобрать задачу и создать ветку
 /mr                   проверить, отправить ветку, создать MR
 /ws-report            написать в задачу, что сделано
+/mr-fix               исправить замечания в MR и ответить на них
 ```
 
-Отправка ветки, создание MR и комментарий — только после вашего согласия.
+Отправка ветки, создание MR, комментарии и ответы ревьюеру — только после вашего согласия.
 
 ## Подключение
 
@@ -101,6 +104,8 @@ cp ~/Tools/ai-skills/common/gitlab-flow/merge_request.md .gitlab/merge_request_t
 ## Регламент проекта
 
 Скилы описывают, как работать, а факты о конкретном проекте лежат в его `AGENTS.md`. Заготовки: [для Битрикса](templates/AGENTS.bitrix.md) и [для Laravel](templates/AGENTS.laravel.md).
+
+Заполнить заготовку поможет `/project-init`: он определит версии, ветки, модули и расписание по коду, спросит остальное и покажет черновик. Факты собирает скрипт `common/project-init/facts.sh`. Он только читает файлы и не печатает пароли и ключи. После его правки запустите тесты: `evals/facts.sh`.
 
 - Claude Code читает `CLAUDE.md`. Чтобы не вести два файла, достаточно одной строки в нём: `@AGENTS.md`.
 - Laravel Boost обновляет в `AGENTS.md` только свой блок `<laravel-boost-guidelines>`. Регламент нужно писать выше него, а не внутри.

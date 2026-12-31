@@ -20,6 +20,9 @@
       "mcp__claude_ai_Worksection__complete_task",
       "mcp__claude_ai_Worksection__reopen_task",
       "mcp__claude_ai_gitlab__save_merge_request",
+      "mcp__claude_ai_gitlab__save_merge_request_review",
+      "mcp__claude_ai_gitlab__save_note",
+      "mcp__claude_ai_gitlab__apply_suggestion",
       "mcp__claude_ai_gitlab__accept_merge_request"
     ]
   }
